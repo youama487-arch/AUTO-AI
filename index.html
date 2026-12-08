@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AUTO-AI | مساعد ذكي</title>
+<style>
+  *{box-sizing:border-box;font-family:system-ui, sans-serif}
+  body{margin:0;background:#0f172a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+  header{padding:20px;text-align:center;background:#1e293b}
+  header h1{margin:0;font-size:28px}
+  header p{margin:5px 0 0;color:#94a3b8}
+  #chat{flex:1;padding:15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+  .msg{max-width:85%;padding:12px 15px;border-radius:15px;line-height:1.6}
+  .ai{background:#1e293b;align-self:flex-start}
+  .me{background:#2563eb;align-self:flex-end}
+  .box{display:flex;gap:10px;padding:12px;background:#1e293b}
+  input{flex:1;padding:13px;border-radius:12px;border:none;outline:none;font-size:16px}
+  button{padding:13px 20px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:bold}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>AUTO-AI 🤖</h1>
+  <p>AI Smart Assistant - النسخة الأولى</p>
+</header>
+
+<div id="chat">
+  <div class="msg ai">سلام! أنا AUTO-AI. شنو بغيتي نساعدك فيه اليوم؟</div>
+</div>
+
+<div class="box">
+  <input id="input" placeholder="كتب سؤالك هنا..." />
+  <button onclick="send()">إرسال</button>
+</div>
+
+<script>
+function send(){
+  let input = document.getElementById('input');
+  let text = input.value.trim();
+  if(!text) return;
+  let chat = document.getElementById('chat');
+
+  chat.innerHTML += `<div class="msg me">${text}</div>`;
+  input.value = '';
+
+  setTimeout(()=>{
+    chat.innerHTML += `<div class="msg ai">وصلني سؤالك: "${text}"<br>هادي غير النسخة الأولى. في الخطوة الجاية غادي نربطو بالذكاء الاصطناعي الحقيقي.</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  }, 600);
+  chat.scrollTop = chat.scrollHeight;
+}
+</script>
+
+</body>
+</html>
