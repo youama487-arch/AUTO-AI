@@ -5,53 +5,59 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AUTO-AI | مساعد ذكي</title>
 <style>
-  *{box-sizing:border-box;font-family:system-ui, sans-serif}
-  body{margin:0;background:#0f172a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
-  header{padding:20px;text-align:center;background:#1e293b}
-  header h1{margin:0;font-size:28px}
-  header p{margin:5px 0 0;color:#94a3b8}
-  #chat{flex:1;padding:15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
-  .msg{max-width:85%;padding:12px 15px;border-radius:15px;line-height:1.6}
-  .ai{background:#1e293b;align-self:flex-start}
-  .me{background:#2563eb;align-self:flex-end}
-  .box{display:flex;gap:10px;padding:12px;background:#1e293b}
-  input{flex:1;padding:13px;border-radius:12px;border:none;outline:none;font-size:16px}
-  button{padding:13px 20px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-size:16px;font-weight:bold}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#0f172a;color:#fff;min-height:100vh;display:flex;flex-direction:column}
+header{padding:18px;text-align:center;background:#1e293b}
+header h1{margin:0;font-size:26px}
+header p{margin:5px 0 0;color:#94a3b8;font-size:14px}
+.quick{display:flex;gap:8px;overflow-x:auto;padding:10px;background:#0f172a}
+.quick button{white-space:nowrap;padding:8px 14px;border-radius:20px;border:1px solid #334155;background:#1e293b;color:#fff}
+#chat{flex:1;padding:15px;display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.msg{max-width:88%;padding:12px 15px;border-radius:15px;line-height:1.7;white-space:pre-wrap}
+.ai{background:#1e293b;align-self:flex-start}
+.me{background:#2563eb;align-self:flex-end}
+.box{display:flex;gap:10px;padding:12px;background:#1e293b}
+input{flex:1;padding:13px;border-radius:12px;border:none;outline:none;font-size:16px}
+button.send{padding:13px 18px;border:none;border-radius:12px;background:#2563eb;color:#fff;font-weight:bold}
 </style>
 </head>
 <body>
-
-<header>
-  <h1>AUTO-AI 🤖</h1>
-  <p>AI Smart Assistant - النسخة الأولى</p>
-</header>
-
-<div id="chat">
-  <div class="msg ai">سلام! أنا AUTO-AI. شنو بغيتي نساعدك فيه اليوم؟</div>
+<header><h1>AUTO-AI 🤖</h1><p>مساعد ذكي - النسخة 2 المجانية</p></header>
+<div class="quick">
+<button onclick="ask('سلام')">👋 سلام</button>
+<button onclick="ask('شكون نتا')">🤖 شكون نتا</button>
+<button onclick="ask('عطيني نكتة')">😂 نكتة</button>
+<button onclick="ask('عطيني قصة')">📖 قصة</button>
+<button onclick="ask('شنو تقدر دير')">✨ شنو تقدر دير</button>
 </div>
-
-<div class="box">
-  <input id="input" placeholder="كتب سؤالك هنا..." />
-  <button onclick="send()">إرسال</button>
-</div>
-
+<div id="chat"><div class="msg ai">سلام! أنا AUTO-AI. كتب ليا أي سؤال، ولا ورك على وحدة من الأزرار الفوق.</div></div>
+<div class="box"><input id="input" placeholder="كتب سؤالك هنا..." onkeydown="if(event.key==='Enter')send()"><button class="send" onclick="send()">إرسال</button></div>
 <script>
+function ask(t){document.getElementById('input').value=t;send();}
 function send(){
-  let input = document.getElementById('input');
-  let text = input.value.trim();
-  if(!text) return;
-  let chat = document.getElementById('chat');
-
-  chat.innerHTML += `<div class="msg me">${text}</div>`;
-  input.value = '';
-
-  setTimeout(()=>{
-    chat.innerHTML += `<div class="msg ai">وصلني سؤالك: "${text}"<br>هادي غير النسخة الأولى. في الخطوة الجاية غادي نربطو بالذكاء الاصطناعي الحقيقي.</div>`;
-    chat.scrollTop = chat.scrollHeight;
-  }, 600);
-  chat.scrollTop = chat.scrollHeight;
+let input=document.getElementById('input');
+let text=input.value.trim(); if(!text) return;
+let chat=document.getElementById('chat');
+chat.innerHTML+=`<div class="msg me">${text}</div>`; input.value='';
+let reply=getAnswer(text.toLowerCase());
+setTimeout(()=>{chat.innerHTML+=`<div class="msg ai">${reply}</div>`;chat.scrollTop=chat.scrollHeight;},500);
+chat.scrollTop=chat.scrollHeight;
+}
+function getAnswer(t){
+if(t.includes('سلام')||t.includes('salam')||t.includes('هلا')) return "وعليكم السلام! 👋\nلاباس عليك؟ شنو بغيتي نساعدك فيه اليوم؟";
+if(t.includes('شكون نتا')||t.includes('من انت')||t.includes('عرف')) return "أنا AUTO-AI 🤖\nمساعد ذكي صنعو يوسف، خدام 100% مجاني.\nكنجاوب على الأسئلة، كنعطي نكت وقصص ونصائح، وكنعاونك في القراية والخدمة.";
+if(t.includes('شنو تقدر')||t.includes('شنو خدمات')||t.includes('اش كدير')) return "هادي شنو كنقدر ندير ليك فابور:\n✅ نجاوب على أسئلتك\n✅ نعطيك نكت وقصص\n✅ نترجم كلمات\n✅ نحسب ليك\n✅ نعطيك نصائح للقراية والخدمة\n✅ نعاونك تكتب رسائل ومنشورات\n\nجرب تكتب ليا: عطيني نكتة";
+if(t.includes('نكتة')||t.includes('ضحكني')){let jokes=["واحد مشا للطبيب قال ليه: ملي كنعس كنحلم بلعب كورة، قال ليه الطبيب: حاول متنعسش 😂","شنو الفرق بين الكمبيوتر والإنسان؟ الكمبيوتر كيتبلوكا مرة، والإنسان كل نهار 😅","واحد سول صاحبو: علاش كتقرا بزاف؟ قال ليه: باش نولي ذكي، قال ليه: واش الذكاء كيجي بالقراية؟ قال ليه: لا، كيجي من AUTO-AI 🤖"];return jokes[Math.floor(Math.random()*jokes.length)];}
+if(t.includes('قصة')) return "📖 قصة قصيرة:\nكان واحد الشاب عندو حلم يدير مشروع ديالو. الناس كاملين ضحكو عليه وقالو ليه مستحيل.\nهو بقا خدام كل نهار شوية بشوية، بلا ما يتسنى حتى واحد يعاونو.\nمن بعد عام، ولا عندو مشروع خدام والناس اللي ضحكو عليه هما اللي ولاو كيسولوه كيفاش دارها.\n\nالدرس: بدا دابا، ولو بخطوة صغيرة.";
+if(t.includes('ترجم')||t.includes('translate')) return "كتب ليا بحال هكا:\nترجم: سلام\nوأنا نترجم ليك. جرب دابا كتب: ترجم سلام";
+if(t.includes('ترجم سلام')) return "سلام بالفرنسية: Bonjour\nبالإنجليزية: Hello";
+if(t.includes('شكرا')||t.includes('merci')) return "العفو ❤️ فرحت نعاونك. إلا بغيتي شي حاجة أخرى غير قولها ليا.";
+if(t.includes('بخير')||t.includes('لاباس')) return "الحمد لله، أنا ديما بخير ملي كنهضر معاك 😊 ونتا؟";
+if(t.includes('+')||t.includes('-')||t.includes('*')||t.includes('/')){try{let r=eval(t.replace('×','*').replace('÷','/'));return "النتيجة هي: "+r+" ✅";}catch(e){}}
+if(t.includes('قراية')||t.includes('دراسة')) return "نصيحة للقراية:\n1. قرا 25 دقيقة ورتاح 5 دقايق\n2. بعد على التليفون ملي تكون كتقرا\n3. كتب الملخص بيدك باش تعقل\n4. نعس مزيان قبل الامتحان";
+if(t.includes('خدمة')||t.includes('فلوس')||t.includes('مشروع')) return "باش تبدا مشروع فابور:\n1. شوف شنو كتعرف تدير مزيان\n2. بدا في انستغرام وتيك توك فابور\n3. صور خدمتك وحطها كل نهار\n4. تعلم شوية بشوية من اليوتيوب\n\nواش بغيتي نعاونك نختارو فكرة مشروع؟";
+return "فهمت سؤالك: \""+t+"\"\n\nهادي مازال النسخة المجانية، يعني كنجاوب على الأسئلة المشهورة دابا.\n\nجرب تكتب ليا:\n- شكون نتا\n- شنو تقدر دير\n- عطيني نكتة\n- عطيني قصة\n\nوالنسخة الجاية غادي نزيدو ليها أجوبة أكثر.";
 }
 </script>
-
 </body>
 </html>
